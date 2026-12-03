@@ -1,214 +1,110 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>KJCS Admin</title>
-
 <style>
-
-body{
-margin:0;
-font-family:sans-serif;
-background:linear-gradient(#f8f3e7,#e8dcc2);
-min-height:100vh;
-padding:20px;
-}
-
-.login-box,
-.panel{
-max-width:800px;
-margin:auto;
-background:white;
-border:3px solid #8b6b3f;
-border-radius:20px;
-padding:25px;
-box-shadow:0 10px 20px rgba(0,0,0,.15);
-}
-
-h1{
-text-align:center;
-color:#4d3821;
-}
-
-input{
-width:100%;
-padding:12px;
-font-size:16px;
-margin:10px 0;
-border-radius:10px;
-border:1px solid #ccc;
-box-sizing:border-box;
-}
-
-button{
-width:100%;
-padding:12px;
-background:#6b7f4f;
-color:white;
-border:none;
-border-radius:10px;
-font-size:16px;
-cursor:pointer;
-}
-
-button:hover{
-opacity:.9;
-}
-
-.card{
-margin-top:20px;
-padding:15px;
-background:#f8f3e7;
-border-radius:12px;
-}
-
-.card h3{
-margin-top:0;
-color:#4d3821;
-}
-
-.link{
-display:block;
-text-decoration:none;
-background:#6b7f4f;
-color:white;
-padding:12px;
-text-align:center;
-border-radius:10px;
-margin-top:10px;
-}
-
-.hidden{
-display:none;
-}
-
-.footer{
-text-align:center;
-margin-top:20px;
-color:#666;
-}
-
+body{margin:0;font-family:sans-serif;background:linear-gradient(#f8f3e7,#e8dcc2);min-height:100vh;padding:20px;color:#342d22}
+.login-box,.panel{max-width:800px;margin:auto;background:white;border:3px solid #8b6b3f;border-radius:20px;padding:25px;box-shadow:0 10px 20px rgba(0,0,0,.15)}
+h1{text-align:center;color:#4d3821}
+input{width:100%;padding:12px;font-size:16px;margin:10px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
+button,.link{width:100%;padding:12px;background:#6b7f4f;color:white;border:0;border-radius:10px;font-size:16px;cursor:pointer;box-sizing:border-box}
+.card{margin-top:20px;padding:18px;background:#f8f3e7;border-radius:12px;line-height:1.8}
+.card h3{margin-top:0;color:#4d3821}
+.link{display:block;text-decoration:none;text-align:center;margin-top:10px}
+.hidden{display:none}
+.note{font-size:14px;color:#625a4d}
+code{background:#eee5d4;padding:2px 5px;border-radius:4px}
+.footer{text-align:center;margin-top:20px;color:#666}
 </style>
-
 </head>
-
 <body>
 
 <div id="loginBox" class="login-box">
-
 <h1>KJCS Admin</h1>
-
 <p>管理者パスワードを入力してください。</p>
-
-<input
-type="password"
-id="adminPass"
-placeholder="Password">
-
-<button onclick="login()">
-Login
-</button>
-
+<input type="password" id="adminPass" placeholder="Password">
+<button onclick="login()">Login</button>
 </div>
 
 <div id="adminPanel" class="panel hidden">
-
 <h1>Admin Panel</h1>
 
 <div class="card">
-
 <h3>📢 電光掲示板の更新</h3>
-
 <ol>
-<li>message.txt を開く</li>
+<li>GitHubで <code>ticker.txt</code> を開く</li>
 <li>鉛筆マーク（Edit）を押す</li>
-<li>文章を書き換える</li>
-<li>Commit changes</li>
-<li>約1分後に反映</li>
+<li>電光掲示板に流したい文章を書き換える</li>
+<li>Commit changes を押す</li>
 </ol>
-
+<p class="note">通常のMessageとは別々に管理されます。</p>
 </div>
 
 <div class="card">
+<h3>💬 Message の更新</h3>
+<ol>
+<li><code>message.txt</code> を開く</li>
+<li>鉛筆マーク（Edit）を押す</li>
+<li>通常の掲示板に表示したい文章を書き換える</li>
+<li>Commit changes を押す</li>
+</ol>
+</div>
 
+<div class="card">
+<h3>📌 Fixed Board の更新</h3>
+<ol>
+<li><code>fixed.txt</code> を開く</li>
+<li>内容を書き換えて Commit changes を押す</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>🗓 Schedule の更新</h3>
+<ol>
+<li><code>schedule.txt</code> を開く</li>
+<li>鉛筆マーク（Edit）を押す</li>
+<li>予定を1行につき1件ずつ入力する</li>
+<li>Commit changes を押す</li>
+</ol>
+<p class="note">
+例：<br>
+12/10(木) 進路ガイダンス<br>
+12/15(火) 校内行事
+</p>
+</div>
+
+<div class="card">
 <h3>📄 明日の連絡</h3>
-
-<p>
-images/notice.jpg を差し替えて更新
-</p>
-
+<p><code>images/Tomorrow's contact.png</code> を差し替えてください。</p>
 </div>
 
 <div class="card">
-
 <h3>🗓 週間予定表</h3>
-
-<p>
-images/schedule.jpg を差し替えて更新
-</p>
-
+<p><code>images/週間予定表.png</code> を差し替えてください。</p>
 </div>
 
 <div class="card">
-
 <h3>🔗 管理リンク</h3>
-
-<a
-class="link"
-href="https://github.com"
-target="_blank">
-GitHub </a>
-
-<a
-class="link"
-href="index.html">
-KJCS Portal </a>
-
+<a class="link" href="https://github.com/ickkyo/KJCS" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+<a class="link" href="index.html">KJCS Portal</a>
 </div>
 
-<div class="footer">
-
-KJCS Admin System
-
-</div>
-
+<div class="footer">KJCS Admin System</div>
 </div>
 
 <script>
-
 function login(){
-
-const pass =
-document.getElementById(
-"adminPass"
-).value;
-
+const pass=document.getElementById("adminPass").value;
 if(pass==="10139998kk"){
-
-document.getElementById(
-"loginBox"
-).style.display="none";
-
-document.getElementById(
-"adminPanel"
-).classList.remove(
-"hidden"
-);
-
+document.getElementById("loginBox").style.display="none";
+document.getElementById("adminPanel").classList.remove("hidden");
 }else{
-
-alert(
-"Password incorrect"
-);
-
+alert("Password incorrect");
 }
-
 }
-
 </script>
-
 </body>
 </html>
